@@ -5,28 +5,51 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Room',
+            name="Room",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=150, verbose_name='Название')),
-                ('capacity', models.PositiveIntegerField(validators=[django.core.validators.MinValueValidator(1)], verbose_name='Вместимость')),
-                ('room_type', models.CharField(blank=True, max_length=100, verbose_name='Тип помещения')),
-                ('description', models.TextField(blank=True, verbose_name='Описание')),
-                ('slug', models.SlugField(max_length=180, unique=True, verbose_name='Адрес')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=150, verbose_name="Название")),
+                (
+                    "capacity",
+                    models.PositiveIntegerField(
+                        validators=[django.core.validators.MinValueValidator(1)],
+                        verbose_name="Вместимость",
+                    ),
+                ),
+                (
+                    "room_type",
+                    models.CharField(blank=True, max_length=100, verbose_name="Тип помещения"),
+                ),
+                ("description", models.TextField(blank=True, verbose_name="Описание")),
+                (
+                    "slug",
+                    models.SlugField(max_length=180, unique=True, verbose_name="Адрес"),
+                ),
             ],
             options={
-                'verbose_name': 'помещение',
-                'verbose_name_plural': 'Помещения',
-                'ordering': ['name', 'pk'],
-                'constraints': [models.CheckConstraint(condition=models.Q(('capacity__gt', 0)), name='positive_capacity')],
+                "verbose_name": "помещение",
+                "verbose_name_plural": "Помещения",
+                "ordering": ["name", "pk"],
+                "constraints": [
+                    models.CheckConstraint(
+                        condition=models.Q(("capacity__gt", 0)),
+                        name="positive_capacity",
+                    )
+                ],
             },
         ),
     ]

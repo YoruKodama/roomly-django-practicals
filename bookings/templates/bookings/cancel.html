@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Отмена бронирования №{{ booking.pk }}</h1><p>{{ booking.room }} · {{ booking.booking_date }}</p><p>Бронирование останется в истории со статусом «Отменено».</p><form method="post">{% csrf_token %}<button>Подтвердить отмену</button> <a href="{{ booking.get_absolute_url }}">Назад</a></form>{% endblock %}

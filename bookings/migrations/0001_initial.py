@@ -5,42 +5,104 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
-        ('rooms', '0001_initial'),
+        ("rooms", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='User',
+            name="User",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=150, verbose_name='Имя')),
-                ('email', models.EmailField(max_length=254, unique=True, verbose_name='Электронная почта')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("name", models.CharField(max_length=150, verbose_name="Имя")),
+                (
+                    "email",
+                    models.EmailField(
+                        max_length=254, unique=True, verbose_name="Электронная почта"
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'клиент',
-                'verbose_name_plural': 'Клиенты',
-                'ordering': ['name', 'pk'],
+                "verbose_name": "клиент",
+                "verbose_name_plural": "Клиенты",
+                "ordering": ["name", "pk"],
             },
         ),
         migrations.CreateModel(
-            name='Booking',
+            name="Booking",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('booking_date', models.DateField(db_index=True, verbose_name='Дата бронирования')),
-                ('status', models.CharField(choices=[('active', 'Активно'), ('cancelled', 'Отменено'), ('completed', 'Завершено')], default='active', max_length=12, verbose_name='Статус')),
-                ('comment', models.TextField(blank=True, verbose_name='Комментарий')),
-                ('room', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='bookings', to='rooms.room', verbose_name='Помещение')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='bookings', to='bookings.user', verbose_name='Клиент')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "booking_date",
+                    models.DateField(db_index=True, verbose_name="Дата бронирования"),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("active", "Активно"),
+                            ("cancelled", "Отменено"),
+                            ("completed", "Завершено"),
+                        ],
+                        default="active",
+                        max_length=12,
+                        verbose_name="Статус",
+                    ),
+                ),
+                ("comment", models.TextField(blank=True, verbose_name="Комментарий")),
+                (
+                    "room",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="bookings",
+                        to="rooms.room",
+                        verbose_name="Помещение",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="bookings",
+                        to="bookings.user",
+                        verbose_name="Клиент",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'бронирование',
-                'verbose_name_plural': 'Бронирования',
-                'ordering': ['booking_date', 'pk'],
-                'constraints': [models.UniqueConstraint(condition=models.Q(('status', 'active')), fields=('room', 'booking_date'), name='unique_active_room_date', violation_error_message='Помещение уже занято на выбранную дату.'), models.CheckConstraint(condition=models.Q(('status__in', ['active', 'cancelled', 'completed'])), name='valid_booking_status')],
+                "verbose_name": "бронирование",
+                "verbose_name_plural": "Бронирования",
+                "ordering": ["booking_date", "pk"],
+                "constraints": [
+                    models.UniqueConstraint(
+                        condition=models.Q(("status", "active")),
+                        fields=("room", "booking_date"),
+                        name="unique_active_room_date",
+                        violation_error_message="Помещение уже занято на выбранную дату.",
+                    ),
+                    models.CheckConstraint(
+                        condition=models.Q(("status__in", ["active", "cancelled", "completed"])),
+                        name="valid_booking_status",
+                    ),
+                ],
             },
         ),
     ]
