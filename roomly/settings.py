@@ -41,7 +41,12 @@ TEMPLATES = [
     }
 ]
 WSGI_APPLICATION = "roomly.wsgi.application"
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.environ.get("ROOMLY_DB_PATH", BASE_DIR / "db.sqlite3")}}
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": os.environ.get("ROOMLY_DB_PATH", BASE_DIR / "db.sqlite3"),
+    }
+}
 LANGUAGE_CODE = "ru-ru"
 TIME_ZONE = "Europe/Moscow"
 USE_I18N = True

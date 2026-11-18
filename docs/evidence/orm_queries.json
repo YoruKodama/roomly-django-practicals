@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "pk": 1,
+      "room_name": "Аудитория 301",
+      "user_name": "Анна Смирнова"
+    },
+    {
+      "pk": 2,
+      "room_name": "Конференц-зал",
+      "user_name": "Анна Смирнова"
+    },
+    {
+      "pk": 4,
+      "room_name": "Компьютерный класс",
+      "user_name": "Иван Петров"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Аудитория 301",
+      "total": 1
+    },
+    {
+      "name": "Компьютерный класс",
+      "total": 1
+    },
+    {
+      "name": "Конференц-зал",
+      "total": 1
+    },
+    {
+      "name": "Переговорная",
+      "total": 0
+    }
+  ],
+  "detail": {
+    "room": "Аудитория 301",
+    "user": "Анна Смирнова"
+  },
+  "query_count": 3,
+  "sql": [
+    "SELECT \"bookings_booking\".\"id\" AS \"pk\", \"rooms_room\".\"name\" AS \"room_name\", \"bookings_user\".\"name\" AS \"user_name\" FROM \"bookings_booking\" INNER JOIN \"rooms_room\" ON (\"bookings_booking\".\"room_id\" = \"rooms_room\".\"id\") INNER JOIN \"bookings_user\" ON (\"bookings_booking\".\"user_id\" = \"bookings_user\".\"id\") WHERE \"bookings_booking\".\"status\" = 'active' ORDER BY \"bookings_booking\".\"booking_date\" ASC, 1 ASC",
+    "SELECT \"rooms_room\".\"name\" AS \"name\", COUNT(\"bookings_booking\".\"id\") FILTER (WHERE \"bookings_booking\".\"status\" = 'active') AS \"total\" FROM \"rooms_room\" LEFT OUTER JOIN \"bookings_booking\" ON (\"rooms_room\".\"id\" = \"bookings_booking\".\"room_id\") GROUP BY \"rooms_room\".\"id\", 1, \"rooms_room\".\"capacity\", \"rooms_room\".\"room_type\", \"rooms_room\".\"description\", \"rooms_room\".\"slug\", \"rooms_room\".\"is_large\", \"rooms_room\".\"image\"",
+    "SELECT \"bookings_booking\".\"id\", \"bookings_booking\".\"room_id\", \"bookings_booking\".\"user_id\", \"bookings_booking\".\"booking_date\", \"bookings_booking\".\"status\", \"bookings_booking\".\"comment\", \"rooms_room\".\"id\", \"rooms_room\".\"name\", \"rooms_room\".\"capacity\", \"rooms_room\".\"room_type\", \"rooms_room\".\"description\", \"rooms_room\".\"slug\", \"rooms_room\".\"is_large\", \"rooms_room\".\"image\", \"bookings_user\".\"id\", \"bookings_user\".\"name\", \"bookings_user\".\"email\" FROM \"bookings_booking\" INNER JOIN \"rooms_room\" ON (\"bookings_booking\".\"room_id\" = \"rooms_room\".\"id\") INNER JOIN \"bookings_user\" ON (\"bookings_booking\".\"user_id\" = \"bookings_user\".\"id\") ORDER BY \"bookings_booking\".\"booking_date\" ASC, \"bookings_booking\".\"id\" ASC LIMIT 1"
+  ]
+}

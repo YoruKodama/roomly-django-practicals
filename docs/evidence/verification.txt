@@ -1,0 +1,115 @@
+$ python manage.py check
+System check identified no issues (0 silenced).
+
+Exit code: 0
+
+$ python manage.py makemigrations --check --dry-run
+No changes detected
+
+Exit code: 0
+
+$ python manage.py showmigrations
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+bookings
+ [X] 0001_initial
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+rooms
+ [X] 0001_initial
+ [X] 0002_room_is_large
+ [X] 0003_room_image
+sessions
+ [X] 0001_initial
+
+Exit code: 0
+
+$ python manage.py test rooms bookings -v 2
+Found 19 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, bookings, contenttypes, rooms, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying rooms.0001_initial... OK
+  Applying bookings.0001_initial... OK
+  Applying rooms.0002_room_is_large... OK
+  Applying rooms.0003_room_image... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_available_only_active_blocks (rooms.tests.RoomTests.test_available_only_active_blocks) ... ok
+test_bad_date (rooms.tests.RoomTests.test_bad_date) ... ok
+test_detail_and_missing (rooms.tests.RoomTests.test_detail_and_missing) ... ok
+test_image_upload_and_invalid_file (rooms.tests.RoomTests.test_image_upload_and_invalid_file) ... ok
+test_admin_pages_and_computed_field (bookings.tests.AdminAndImportTests.test_admin_pages_and_computed_field) ... ok
+test_import_preserves_ids_and_refuses_overwrite (bookings.tests.AdminAndImportTests.test_import_preserves_ids_and_refuses_overwrite) ... ok
+test_detail_joins_in_one_query (bookings.tests.BookingTests.test_detail_joins_in_one_query) ... ok
+test_list_filter_and_pagination (bookings.tests.BookingTests.test_list_filter_and_pagination) ... ok
+test_protect_client (bookings.tests.BookingTests.test_protect_client) ... ok
+test_statistics_includes_empty_room (bookings.tests.BookingTests.test_statistics_includes_empty_room) ... ok
+test_unique_active_constraint (bookings.tests.BookingTests.test_unique_active_constraint) ... ok
+test_cancel_post_only_changes_status (bookings.tests.FormTests.test_cancel_post_only_changes_status) ... ok
+test_conflict_and_self_edit (bookings.tests.FormTests.test_conflict_and_self_edit) ... ok
+test_create_and_edit (bookings.tests.FormTests.test_create_and_edit) ... ok
+test_csrf_required (bookings.tests.FormTests.test_csrf_required) ... ok
+test_database_failure_shows_error (bookings.tests.FormTests.test_database_failure_shows_error) ... ok
+test_filter_invalid_period_and_id (bookings.tests.FormTests.test_filter_invalid_period_and_id) ... ok
+test_invalid_input_not_saved (bookings.tests.FormTests.test_invalid_input_not_saved) ... ok
+test_status_cannot_be_forged (bookings.tests.FormTests.test_status_cannot_be_forged) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.466s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+
+Exit code: 0
+
+$ python -m ruff check rooms bookings roomly
+All checks passed!
+
+Exit code: 0
+
+$ python -m ruff format --check rooms bookings roomly
+31 files already formatted
+
+Exit code: 0
+

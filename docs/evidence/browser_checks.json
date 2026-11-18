@@ -1,0 +1,50 @@
+[
+  {
+    "url": "/rooms/",
+    "status": 200,
+    "screenshot": "01-rooms.png"
+  },
+  {
+    "url": "/bookings/?status=active&sort=-booking_date&page=2",
+    "status": 200,
+    "screenshot": "02-filter-pagination.png"
+  },
+  {
+    "url": "/bookings/statistics/",
+    "status": 200,
+    "screenshot": "03-statistics.png"
+  },
+  {
+    "url": "/bookings/create/",
+    "status": 200,
+    "screenshot": "04-create-form.png"
+  },
+  {
+    "scenario": "create -> edit -> cancel via browser",
+    "result": "passed"
+  },
+  {
+    "url": "/admin/bookings/booking/?status__exact=active",
+    "status": 200,
+    "screenshot": "07-admin-bookings.png"
+  },
+  {
+    "url": "/admin/rooms/room/1/change/",
+    "status": 200,
+    "screenshot": "08-admin-inline.png"
+  },
+  {
+    "url": "/bookings/?status=active&sort=booking_date",
+    "status": 200,
+    "screenshot": "09-debug-toolbar.png"
+  },
+  {
+    "scenario": "Django Debug Toolbar SQL panel",
+    "result": "visible"
+  },
+  {
+    "url": "/rooms/",
+    "status": 200,
+    "screenshot": "11-mobile-rooms.png"
+  }
+]
