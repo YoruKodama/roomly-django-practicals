@@ -112,4 +112,3 @@ $ python -m ruff format --check rooms bookings roomly
 31 files already formatted
 
 Exit code: 0
-

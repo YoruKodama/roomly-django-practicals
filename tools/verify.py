@@ -27,3 +27,5 @@ with (output / 'verification.txt').open('w', encoding='utf-8') as log:
             raise SystemExit(result.returncode)
 result = subprocess.run([sys.executable, 'manage.py', 'audit_orm'], cwd=root, env=env, capture_output=True, text=True, encoding='utf-8', check=True)
 (output / 'orm_queries.json').write_text(result.stdout, encoding='utf-8')
+log_path = output / 'verification.txt'
+log_path.write_text(log_path.read_text(encoding='utf-8').rstrip() + '\n', encoding='utf-8')

@@ -50,6 +50,8 @@ try:
             response = page.goto('http://127.0.0.1:8001' + path)
             page.wait_for_load_state('networkidle')
             assert response.status == 200, (path, response.status)
+            if page.locator('#djHideToolBarButton').is_visible():
+                page.locator('#djHideToolBarButton').click()
             page.screenshot(path=str(out / (name + '.png')), full_page=True)
             results.append({'url': path, 'status': response.status, 'screenshot': name + '.png'})
 
