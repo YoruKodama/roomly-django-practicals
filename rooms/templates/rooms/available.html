@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Свободные помещения{% endblock %}
+{% block content %}
+<h1>Свободные помещения</h1>
+<form method="get">
+    <label for="date">Дата:</label>
+    <input type="date" id="date" name="date" value="{{ booking_date }}">
+    <button type="submit">Найти</button>
+</form>
+{% if booking_date %}
+<h2>Дата: {{ booking_date }}</h2>
+{% for room in rooms %}
+<article class="room-card">
+    <h3>{{ room.name }}</h3>
+    <p>Вместимость: {{ room.capacity }} человек</p>
+</article>
+{% empty %}
+<p>На выбранную дату свободных помещений нет.</p>
+{% endfor %}
+{% endif %}
+{% endblock %}

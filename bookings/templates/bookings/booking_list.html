@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Бронирования{% endblock %}
+{% block content %}
+<h1>Активные бронирования</h1>
+{% for booking in bookings %}
+<article class="booking-card">
+    <h2>{{ booking.room_name }}</h2>
+    <p>Дата: {{ booking.booking_date }}</p>
+    <p>Вместимость: {{ booking.capacity }} человек</p>
+    <p>Пользователь: {{ booking.user_name }}</p>
+</article>
+{% empty %}
+<p>Активных бронирований нет.</p>
+{% endfor %}
+{% endblock %}
