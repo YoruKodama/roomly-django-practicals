@@ -1,41 +1,37 @@
-from django.shortcuts import render
+from datetime import date
 
-from db.database import get_connection
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count, F, Max, Min, Q, Sum
+from django.shortcuts import get_object_or_404, render
+
+from rooms.models import Room
+from .models import Booking
 
 
 def booking_list(request):
-    with get_connection() as connection:
-        bookings = connection.execute(
-            """
-            SELECT bookings.id, bookings.booking_date,
-                   rooms.name AS room_name, rooms.capacity,
-                   users.name AS user_name
-            FROM bookings
-            JOIN rooms ON rooms.id = bookings.room_id
-            JOIN users ON users.id = bookings.user_id
-            WHERE bookings.is_cancelled = 0
-            ORDER BY bookings.booking_date, bookings.id
-            """
-        ).fetchall()
-    return render(request, "bookings/booking_list.html", {"bookings": bookings})
+    bookings = Booking.objects.active()
+    query = request.GET.get('q', '').strip()
+    if query:
+        bookings = bookings.filter(Q(room__name__icontains=query) | Q(user__name__icontains=query))
+    selected_date = request.GET.get('date', '')
+    if selected_date:
+        try:
+            bookings = bookings.filter(booking_date=date.fromisoformat(selected_date))
+        except ValueError:
+            bookings = bookings.none()
+    ordering = request.GET.get('sort', 'booking_date')
+    if ordering not in ['booking_date', '-booking_date', 'room__name', 'user__name']:
+        ordering = 'booking_date'
+    bookings = bookings.order_by(ordering, 'pk').annotate(room_name=F('room__name'), user_name=F('user__name')).values('pk', 'booking_date', 'room_name', 'user_name', 'status')
+    return render(request, 'bookings/booking_list.html', {'page_obj': Paginator(bookings, 5).get_page(request.GET.get('page'))})
+
+
+def booking_detail(request, pk):
+    return render(request, 'bookings/detail.html', {'booking': get_object_or_404(Booking.objects.with_details(), pk=pk)})
 
 
 def statistics(request):
-    with get_connection() as connection:
-        statistics_data = connection.execute(
-            """
-            SELECT rooms.name AS room_name,
-                   COUNT(bookings.id) AS bookings_count
-            FROM rooms
-            LEFT JOIN bookings
-                ON rooms.id = bookings.room_id
-               AND bookings.is_cancelled = 0
-            GROUP BY rooms.id, rooms.name
-            ORDER BY bookings_count DESC, rooms.name
-            """
-        ).fetchall()
-    return render(
-        request,
-        "bookings/statistics.html",
-        {"statistics": statistics_data},
-    )
+    totals = Booking.objects.aggregate(total=Count('pk'), active=Count('pk', filter=Q(status=Booking.Status.ACTIVE)), cancelled=Count('pk', filter=Q(status=Booking.Status.CANCELLED)), completed=Count('pk', filter=Q(status=Booking.Status.COMPLETED)))
+    rooms = Room.objects.annotate(bookings_count=Count('bookings', filter=Q(bookings__status=Booking.Status.ACTIVE))).order_by('-bookings_count', 'name')
+    capacity = Room.objects.aggregate(total=Sum('capacity'), average=Avg('capacity'), minimum=Min('capacity'), maximum=Max('capacity'))
+    return render(request, 'bookings/statistics.html', {'statistics': rooms, 'totals': totals, 'capacity': capacity})

@@ -1,13 +1,1 @@
-{% extends "base.html" %}
-{% block title %}Помещения{% endblock %}
-{% block content %}
-<h1>Помещения</h1>
-{% for room in rooms %}
-<article class="room-card">
-    <h2>{{ room.name }}</h2>
-    <p>Вместимость: {{ room.capacity }} человек</p>
-</article>
-{% empty %}
-<p>Помещения не найдены.</p>
-{% endfor %}
-{% endblock %}
+{% extends 'base.html' %}{% block content %}<h1>Помещения</h1><div class="cards">{% for room in rooms %}<article class="card"><h2><a href="{{ room.get_absolute_url }}">{{ room.name }}</a></h2><p>{{ room.capacity }} мест · {{ room.room_type }}</p></article>{% empty %}<p>Помещений пока нет.</p>{% endfor %}</div>{% endblock %}

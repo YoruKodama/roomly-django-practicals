@@ -1,41 +1,22 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
-from db.database import get_connection
+from bookings.models import Booking
+from .forms import AvailabilityForm
+from .models import Room
 
 
 def room_list(request):
-    with get_connection() as connection:
-        rooms = connection.execute(
-            """
-            SELECT id, name, capacity
-            FROM rooms
-            ORDER BY name
-            """
-        ).fetchall()
-    return render(request, "rooms/room_list.html", {"rooms": rooms})
+    return render(request, 'rooms/room_list.html', {'rooms': Room.objects.all()})
+
+
+def room_detail(request, slug):
+    return render(request, 'rooms/detail.html', {'room': get_object_or_404(Room, slug=slug)})
 
 
 def available_rooms(request):
-    booking_date = request.GET.get("date", "").strip()
-    rooms = []
-    if booking_date:
-        with get_connection() as connection:
-            rooms = connection.execute(
-                """
-                SELECT id, name, capacity
-                FROM rooms
-                WHERE id NOT IN (
-                    SELECT room_id
-                    FROM bookings
-                    WHERE booking_date = ?
-                      AND is_cancelled = 0
-                )
-                ORDER BY name
-                """,
-                (booking_date,),
-            ).fetchall()
-    return render(
-        request,
-        "rooms/available.html",
-        {"rooms": rooms, "booking_date": booking_date},
-    )
+    form = AvailabilityForm(request.GET if request.GET else None)
+    rooms = Room.objects.none()
+    if form.is_bound and form.is_valid():
+        occupied = Booking.objects.active().filter(booking_date=form.cleaned_data['date']).values_list('room_id', flat=True)
+        rooms = Room.objects.exclude(pk__in=occupied)
+    return render(request, 'rooms/available.html', {'form': form, 'rooms': rooms})

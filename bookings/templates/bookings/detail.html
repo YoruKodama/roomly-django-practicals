@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Бронирование №{{ booking.pk }}</h1><p>{{ booking.room }} · {{ booking.user }} · {{ booking.booking_date|date:'Y-m-d' }}</p><p>{{ booking.get_status_display }}</p><p>{{ booking.comment }}</p>{% block actions %}{% endblock %}{% endblock %}

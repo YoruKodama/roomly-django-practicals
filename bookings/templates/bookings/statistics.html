@@ -1,13 +1,1 @@
-{% extends "base.html" %}
-{% block title %}Статистика{% endblock %}
-{% block content %}
-<h1>Статистика бронирований</h1>
-{% for item in statistics %}
-<article class="statistics-item">
-    <h2>{{ item.room_name }}</h2>
-    <p>Количество бронирований: {{ item.bookings_count }}</p>
-</article>
-{% empty %}
-<p>Данные отсутствуют.</p>
-{% endfor %}
-{% endblock %}
+{% extends 'base.html' %}{% block content %}<h1>Статистика</h1><p>Всего: {{ totals.total }} · Активно: {{ totals.active }} · Отменено: {{ totals.cancelled }} · Завершено: {{ totals.completed }}</p>{% for room in statistics %}<p>{{ room.name }} — Количество бронирований: {{ room.bookings_count }}</p>{% endfor %}<h2>Вместимость помещений</h2><p>Сумма: {{ capacity.total }} · Средняя: {{ capacity.average|floatformat:1 }} · Минимум: {{ capacity.minimum }} · Максимум: {{ capacity.maximum }}</p>{% endblock %}
