@@ -10,6 +10,8 @@ class Room(models.Model):
     description = models.TextField('Описание', blank=True)
     slug = models.SlugField('Адрес', unique=True, max_length=180)
 
+    is_large = models.GeneratedField(expression=models.Case(models.When(capacity__gte=50, then=True), default=False, output_field=models.BooleanField()), output_field=models.BooleanField(), db_persist=True, verbose_name='Большое помещение')
+
     class Meta:
         ordering = ['name', 'pk']
         verbose_name = 'помещение'
